@@ -6,8 +6,8 @@
 echo "Starting firewall configuration..."
 
 # Backup existing Firewall rules
-cp /etc/iptables/iptables.rules /etc/iptables/iptables.rules.bak
-cp /etc/iptables/ip6tables.rules /etc/iptables/ip6tables.rules.bak
+cp /etc/iptables/iptables.rules /etc/iptables/iptables.rules.$(date +%Y-%m-%d-%H-%M-%S).bak
+cp /etc/iptables/ip6tables.rules /etc/iptables/ip6tables.rules.$(date +%Y-%m-%d-%H-%M-%S).bak
 
 # IPv4 Rules
 echo "Configuring IPv4..."
@@ -71,7 +71,7 @@ echo ""
 echo "Starting /etc/hosts configuration!"
 
 # Backup /etc/hosts file
-cp /etc/hosts /etc/hosts.bak
+cp /etc/hosts /etc/hosts.$(date +%Y-%m-%d-%H-%M-%S).bak
 echo "" >> /etc/hosts
 echo "# Amazon blocking" >> /etc/hosts
 echo "0.0.0.0 amazon.com www.amazon.com amazon.de www.amazon.de" >> /etc/hosts
